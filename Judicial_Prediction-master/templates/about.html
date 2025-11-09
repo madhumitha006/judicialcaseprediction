@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h2 class="mb-4">ℹ About the Judicial Outcome Prediction System</h2>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5> Project Overview</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    This AI/ML system predicts judicial outcomes based on various case characteristics 
+                    using advanced machine learning algorithms. The system analyzes historical patterns 
+                    to provide insights into potential case outcomes.
+                </p>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5> Machine Learning Models</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <h6>Random Forest</h6>
+                        <p class="small">Ensemble method using multiple decision trees for robust predictions.</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6>Support Vector Machine</h6>
+                        <p class="small">Finds optimal decision boundaries in high-dimensional space.</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6>Logistic Regression</h6>
+                        <p class="small">Statistical model for binary and multiclass classification.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5> Key Features Analyzed</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Case Type (Criminal, Civil, Family, Commercial)</li>
+                    <li class="list-group-item">Judge Experience and Background</li>
+                    <li class="list-group-item">Case Complexity Level</li>
+                    <li class="list-group-item">Defendant Demographics</li>
+                    <li class="list-group-item">Evidence Strength Assessment</li>
+                    <li class="list-group-item">Legal Representation Quality</li>
+                    <li class="list-group-item">Case Duration and Timeline</li>
+                    <li class="list-group-item">Historical Conviction Records</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>🔧 Technical Implementation</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Backend Technologies</h6>
+                        <ul>
+                            <li>Python 3.8+</li>
+                            <li>Scikit-learn</li>
+                            <li>Pandas & NumPy</li>
+                            <li>Flask Web Framework</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Frontend Technologies</h6>
+                        <ul>
+                            <li>HTML5 & CSS3</li>
+                            <li>Bootstrap 5</li>
+                            <li>Plotly.js for Charts</li>
+                            <li>Responsive Design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5> Important Disclaimers</h5>
+            </div>
+            
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5> Model Performance</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    The system uses cross-validation and hyperparameter tuning to optimize model performance. 
+                    Feature importance analysis helps identify the most influential factors in judicial decisions.
+                </p>
+                <p>
+                    <strong>Evaluation Metrics:</strong> Accuracy, Precision, Recall, F1-Score, Confusion Matrix
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

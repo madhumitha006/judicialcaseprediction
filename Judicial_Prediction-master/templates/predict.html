@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h2 class="mb-4"> Judicial Outcome Prediction</h2>
+        
+        {% if error %}
+        <div class="alert alert-danger">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        
+        {% if outcome_prediction %}
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"> Case Outcome Prediction</h5>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="text-success">{{ outcome_prediction }}</h4>
+                        <p class="mb-0"><strong>Confidence:</strong> {{ outcome_confidence }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"> Case Duration Prediction</h5>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="text-primary">{{ duration_prediction }} days</h4>
+                        <p class="mb-0"><strong>Approximately:</strong> {{ duration_years }} years</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Input Data Used</h5>
+            </div>
+            <div class="card-body">
+                {% for key, value in input_data.items() %}
+                <p><strong>{{ key.replace('_', ' ').title() }}:</strong> {{ value }}</p>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="card">
+            <div class="card-header">
+                <h5>Enter Case Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <h5 class="mb-3 text-primary">Basic Case Information</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="state" class="form-label">Which state is your case in? *</label>
+                            <select class="form-select" id="state" name="state" required>
+                                <option value="">Select your state</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="West Bengal">West Bengal</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Kerala">Kerala</option>
+                                <option value="Telangana">Telangana</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="urban_rural" class="form-label">Is your court in a city or rural area? *</label>
+                            <select class="form-select" id="urban_rural" name="urban_rural" required>
+                                <option value="">Select area type</option>
+                                <option value="Urban">City/Urban Area</option>
+                                <option value="Rural">Rural Area</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="case_type" class="form-label">What type of case is this? *</label>
+                            <select class="form-select" id="case_type" name="case_type" required>
+                                <option value="">Select case type</option>
+                                <option value="Civil">Civil (Property, Contract, Money disputes)</option>
+                                <option value="Criminal">Criminal (Theft, Fraud, Assault, etc.)</option>
+                                <option value="Family">Family (Divorce, Custody, Marriage)</option>
+                                <option value="Consumer">Consumer (Product/Service complaints)</option>
+                                <option value="Commercial">Commercial (Business disputes)</option>
+                                <option value="Labor">Labor (Employment issues)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="court_level" class="form-label">Which court will hear your case? *</label>
+                            <select class="form-select" id="court_level" name="court_level" required>
+                                <option value="">Select court type</option>
+                                <option value="District">District Court (Most common cases)</option>
+                                <option value="Sessions">Sessions Court (Serious criminal cases)</option>
+                                <option value="High">High Court (Appeals, important cases)</option>
+                                <option value="Family">Family Court (Marriage, divorce, custody)</option>
+                                <option value="Consumer">Consumer Court (Consumer complaints)</option>
+                                <option value="Labor">Labor Court (Employment disputes)</option>
+                            </select>
+                        </div>
+
+                    </div>
+                    
+                    <h5 class="mb-3 text-success mt-4"> Legal Representation</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="representation_plaintiff" class="form-label">Do you have a lawyer? *</label>
+                            <select class="form-select" id="representation_plaintiff" name="representation_plaintiff" required>
+                                <option value="">Select option</option>
+                                <option value="1">Yes, I have a lawyer</option>
+                                <option value="0">No, representing myself</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="representation_defendant" class="form-label">Does the other party have a lawyer? *</label>
+                            <select class="form-select" id="representation_defendant" name="representation_defendant" required>
+                                <option value="">Select option</option>
+                                <option value="1">Yes, they have a lawyer</option>
+                                <option value="0">No, they're representing themselves</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="lawyer_exp_plaintiff" class="form-label">Your lawyer's experience (if any)</label>
+                            <select class="form-select" id="lawyer_exp_plaintiff" name="lawyer_exp_plaintiff">
+                                <option value="0">No lawyer / Don't know</option>
+                                <option value="2">New lawyer (0-3 years)</option>
+                                <option value="7">Experienced (3-10 years)</option>
+                                <option value="15">Very experienced (10+ years)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="lawyer_exp_defendant" class="form-label">Other party's lawyer experience (if known)</label>
+                            <select class="form-select" id="lawyer_exp_defendant" name="lawyer_exp_defendant">
+                                <option value="0">No lawyer / Don't know</option>
+                                <option value="2">New lawyer (0-3 years)</option>
+                                <option value="7">Experienced (3-10 years)</option>
+                                <option value="15">Very experienced (10+ years)</option>
+                            </select>
+                        </div>
+
+                    </div>
+                    
+                    <h5 class="mb-3 text-info mt-4"> Case Details (Optional - helps improve accuracy)</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="evidence_strength_score" class="form-label">How strong is your evidence?</label>
+                            <select class="form-select" id="evidence_strength_score" name="evidence_strength_score">
+                                <option value="0.3">Weak evidence</option>
+                                <option value="0.5" selected>Average evidence</option>
+                                <option value="0.7">Strong evidence</option>
+                                <option value="0.9">Very strong evidence</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="legal_complexity_score" class="form-label">How complex is your case?</label>
+                            <select class="form-select" id="legal_complexity_score" name="legal_complexity_score">
+                                <option value="0.2">Simple case</option>
+                                <option value="0.5" selected>Average complexity</option>
+                                <option value="0.8">Complex case</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="criminal_or_other" class="form-label">Case Category</label>
+                            <select class="form-select" id="criminal_or_other" name="criminal_or_other">
+                                <option value="Civil/Other" selected>Civil/Other</option>
+                                <option value="Criminal">Criminal</option>
+                            </select>
+                        </div>
+                        
+                        
+                        <!-- Smart defaults for all technical fields that laypeople wouldn't know -->
+                        <input type="hidden" name="district" value="Urban-1">
+                        <input type="hidden" name="case_subtype" value="Property">
+                        <input type="hidden" name="judge_id" value="J1001">
+                        <input type="hidden" name="judge_experience_years" value="12">
+                        <input type="hidden" name="bench_size" value="1">
+                        <input type="hidden" name="workload_index" value="50">
+                        <input type="hidden" name="num_hearings" value="5">
+                        <input type="hidden" name="num_adjournments" value="2">
+                        <input type="hidden" name="num_witnesses" value="3">
+                        <input type="hidden" name="num_documents" value="10">
+                        <input type="hidden" name="legal_aid" value="0">
+                        <input type="hidden" name="media_coverage_score" value="0.1">
+                        <input type="hidden" name="backlog_level" value="Medium">
+                        <input type="hidden" name="language" value="English">
+                        <input type="hidden" name="sections_invoked" value="CPC 124">
+                        <input type="hidden" name="prior_appeals" value="0">
+                        <input type="hidden" name="mediation_attempted" value="0">
+                        <input type="hidden" name="mediation_success" value="0">
+                        <input type="hidden" name="bail_granted" value="0">
+                        <input type="hidden" name="fine_amount" value="0">
+                        <input type="hidden" name="compensation_amount" value="0">
+                        <input type="hidden" name="injunction_granted" value="0">
+                        <input type="hidden" name="precedent_cited" value="0">
+                        <input type="hidden" name="appeal_filed" value="0">
+                        <input type="hidden" name="costs_awarded" value="0">
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                             Get My Case Prediction
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <style>
+    .box{fill:#ffffff;stroke:#2b6cb0;stroke-width:2;rx:10;}
+    .box-alt{fill:#f7fafc;stroke:#2b6cb0;stroke-width:2;rx:10;}
+    .txt{font-family: Arial, Helvetica, sans-serif; font-size:16px; fill:#1a202c}
+    .title{font-family: Arial, Helvetica, sans-serif; font-size:20px; fill:#2b6cb0; font-weight:700}
+    .arrow{stroke:#475569; stroke-width:3; fill:none; marker-end:url(#arrowhead)}
+    .note{font-family: Arial, Helvetica, sans-serif; font-size:13px; fill:#475569}
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="40" y="36" class="title">Preprocessing Pipeline — Judicial Case Prediction</text>
+
+  <!-- Row 1 boxes -->
+  <rect x="40" y="70" width="200" height="80" class="box" rx="8"/>
+  <text x="60" y="100" class="txt">Load Dataset</text>
+  <text x="60" y="122" class="note">Read CSV (judicial_case_duration_outcome.csv)</text>
+
+  <rect x="300" y="70" width="220" height="80" class="box-alt" rx="8"/>
+  <text x="320" y="100" class="txt">Clean Dataset</text>
+  <text x="320" y="122" class="note">Fill missing numeric with median; text with mode</text>
+
+  <rect x="560" y="70" width="240" height="80" class="box" rx="8"/>
+  <text x="580" y="100" class="txt">Encode Categorical</text>
+  <text x="580" y="122" class="note">LabelEncoder for state, case_type, court_level, etc.</text>
+
+  <rect x="840" y="70" width="300" height="80" class="box-alt" rx="8"/>
+  <text x="860" y="100" class="txt">Feature Scaling & PCA</text>
+  <text x="860" y="122" class="note">StandardScaler → PCA (95% variance retained)</text>
+
+  <!-- Arrows row1 -->
+  <path d="M240 110 L300 110" class="arrow" />
+  <path d="M520 110 L560 110" class="arrow" />
+  <path d="M800 110 L840 110" class="arrow" />
+
+  <!-- Row 2 boxes -->
+  <rect x="140" y="200" width="220" height="80" class="box" rx="8"/>
+  <text x="160" y="230" class="txt">Train / Test Split</text>
+  <text x="160" y="252" class="note">Stratified split (e.g., 80/20)</text>
+
+  <rect x="420" y="200" width="300" height="80" class="box-alt" rx="8"/>
+  <text x="440" y="230" class="txt">Model Training</text>
+  <text x="440" y="252" class="note">RandomForest, DecisionTree, KNN, Naive Bayes, Stacking</text>
+
+  <rect x="760" y="200" width="240" height="80" class="box" rx="8"/>
+  <text x="780" y="230" class="txt">Model Evaluation</text>
+  <text x="780" y="252" class="note">Accuracy, Precision, Recall, F1, MAE, R²</text>
+
+  <!-- Arrows row2 -->
+  <path d="M360 240 L420 240" class="arrow" />
+  <path d="M720 240 L760 240" class="arrow" />
+
+  <!-- Row 3 boxes -->
+  <rect x="360" y="340" width="340" height="80" class="box-alt" rx="8"/>
+  <text x="380" y="370" class="txt">Save Artifacts</text>
+  <text x="380" y="392" class="note">Save scaler, encoders, PCA, trained models (.pkl)</text>
+
+  <rect x="740" y="340" width="360" height="80" class="box" rx="8"/>
+  <text x="760" y="370" class="txt">Generate Output</text>
+  <text x="760" y="392" class="note">Serve via Flask API / Web UI</text>
+
+  <!-- Arrows row3 -->
+  <path d="M660 280 L660 340" class="arrow" />
+  <path d="M700 380 L740 380" class="arrow" />
+
+  <!-- Footer note -->
+  <text x="40" y="490" class="note">Tip: Open this SVG in a browser, zoom to fit, then take a screenshot to paste into your documentation.</text>
+
+</svg>

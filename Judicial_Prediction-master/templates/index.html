@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto text-center">
+        <h1 class="display-4 mb-4">⚖️ Judicial Case Prediction System</h1>
+        <p class="lead mb-4">
+            Advanced AI system that predicts both case duration and judicial outcomes 
+            based on case characteristics using machine learning algorithms.
+        </p>
+        
+        <div class="row mt-5 justify-content-center">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 border-primary">
+                    <div class="card-body text-center">
+                        <h3 class="card-title text-primary"> Predict Your Case</h3>
+                        <p class="card-text fs-5">Enter case details to get instant predictions for:</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"> <strong>Case Duration</strong> - How long will it take?</li>
+                            <li class="mb-2"> <strong>Case Outcome</strong> - What's the likely result?</li>
+                        </ul>
+                        <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg mt-3">Start Prediction</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+</div>
+{% endblock %}
